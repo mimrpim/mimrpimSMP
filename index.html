@@ -23,7 +23,7 @@
             width: 50px;
             height: 50px;
             animation: spin 1s linear infinite;
-            margin-bottom: 20px;
+            margin: 0 auto 20px auto;
         }
         .card {
             background: #1e1e1e;
@@ -31,9 +31,11 @@
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             border: 1px solid #333;
+            max-width: 420px;
         }
         h1 { color: #ff4757; margin-bottom: 10px; }
         p { color: #aaa; }
+        a { color: #3498db; }
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -49,20 +51,21 @@
     <script>
         async function checkStatus() {
             const app = document.getElementById('app');
-            // Timestamp ?t= zařídí 100% obcházení keše v prohlížeči i CDN
             const statusUrl = "https://raw.githubusercontent.com/mimrpim/mimrpimsmp/main/status.json?t=" + Date.now();
-            
+
             try {
                 const res = await fetch(statusUrl, { cache: "no-store" });
                 if (!res.ok) throw new Error("Status unavailable");
-                
+
                 const data = await res.json();
-                
-                if (data.online && data.url) {
+
+                if (data.online && typeof data.url === "string" && data.url.startsWith("https://")) {
                     app.innerHTML = `
-                        <div class="loader"></div>
-                        <h2>Přesměrovávám na server...</h2>
-                        <p>Pokud přesměrování nefunguje, <a href="${data.url}" style="color: #3498db;">klikni zde</a>.</p>
+                        <div class="card">
+                            <div class="loader"></div>
+                            <h2>Přesměrovávám na server...</h2>
+                            <p>Pokud se stránka nenačte automaticky, <a href="${data.url}">klikni zde</a>.</p>
+                        </div>
                     `;
                     window.location.replace(data.url);
                 } else {
