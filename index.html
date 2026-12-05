@@ -51,7 +51,7 @@
     <script>
         async function checkStatus() {
             const app = document.getElementById('app');
-            const statusUrl = "https://raw.githubusercontent.com/mimrpim/mimrpimsmp/main/status.json?t=" + Date.now();
+            const statusUrl = "https://raw.githubusercontent.com/mimrpim/mimrpimSMP/main/status.json?t=" + Date.now();
 
             try {
                 const res = await fetch(statusUrl, { cache: "no-store" });
